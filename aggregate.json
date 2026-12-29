@@ -1,0 +1,154 @@
+{
+  "numpy": "2.3.5",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "runs": [
+    {
+      "training": "composite",
+      "n_train": 13793,
+      "n_test": 16531,
+      "train_events": 1091,
+      "test_events": 1150,
+      "max_score_residual": 5.966893645847904e-13,
+      "by_weight": {
+        "equal": {
+          "shared_gain": 0.0015828398743331857,
+          "shared_lower": 0.0015828398743331857,
+          "personal_gain": -0.0014904577480776065,
+          "common": [
+            511
+          ],
+          "kind": "bounded",
+          "lower": 0.06307223333291831,
+          "upper": 0.06307223333920835,
+          "anchor": [
+            511,
+            493
+          ],
+          "weights": [
+            0.0,
+            1.0
+          ],
+          "price": 0.015083774060225529,
+          "residual": 7.37257477290143e-18,
+          "attained_cost": 0.06307223333291753,
+          "feasible_gain": -1.0036676351132812e-14,
+          "fill": 6.714294710923787e-12,
+          "full": 1033,
+          "part": 22,
+          "support_max": 493,
+          "fixed_wins": 512
+        },
+        "exam": {
+          "shared_gain": 0.0016067066449471639,
+          "shared_lower": 0.0016067066449471639,
+          "personal_gain": -0.0004808416163981238,
+          "common": [
+            495
+          ],
+          "kind": "bounded",
+          "lower": 0.11210309391882617,
+          "upper": 0.11210309393729254,
+          "anchor": [
+            495,
+            493
+          ],
+          "weights": [
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "price": 0.0049725175725905705,
+          "residual": 0.0,
+          "attained_cost": 0.11210309391882706,
+          "feasible_gain": -9.980080997729068e-15,
+          "fill": 2.0796868779594715e-11,
+          "full": 2823,
+          "part": 9,
+          "support_max": 493,
+          "fixed_wins": 512
+        }
+      },
+      "historical": {
+        "uniform_derivative": -5.65621919230484e-06,
+        "r0.512877": 5.231059231614044e-10,
+        "r0.512878": -2.549385457947806e-09,
+        "k1042": {
+          "upper": 6.088300165852257e-07,
+          "lower": 6.088300165852257e-07,
+          "winner": 493
+        },
+        "k1043": {
+          "upper": -3.0306818776240294e-07,
+          "lower": -3.0306818776240294e-07,
+          "winner": 493
+        }
+      }
+    },
+    {
+      "training": "restricted",
+      "n_train": 13793,
+      "n_test": 16531,
+      "train_events": 818,
+      "test_events": 802,
+      "max_score_residual": 9.975328367148317e-10,
+      "by_weight": {
+        "equal": {
+          "shared_gain": 0.0010113293978053772,
+          "shared_lower": 0.0010113293978053772,
+          "personal_gain": -0.0011971026262377407,
+          "common": [
+            511
+          ],
+          "kind": "bounded",
+          "lower": 0.045027255034120514,
+          "upper": 0.04502725504209823,
+          "anchor": [
+            511,
+            493
+          ],
+          "weights": [
+            1.1102230246251565e-16,
+            0.9999999999999999
+          ],
+          "price": 0.0140768206835714,
+          "residual": 0.0,
+          "attained_cost": 0.04502725503412086,
+          "feasible_gain": -1.0011522860731148e-14,
+          "fill": 8.353502682913697e-12,
+          "full": 736,
+          "part": 16,
+          "support_max": 493,
+          "fixed_wins": 512
+        },
+        "exam": {
+          "shared_gain": 0.001187067583934471,
+          "shared_lower": 0.001187067583934471,
+          "personal_gain": -0.0002892921570307012,
+          "common": [
+            495
+          ],
+          "kind": "bounded",
+          "lower": 0.10690713367789424,
+          "upper": 0.10690713370876492,
+          "anchor": [
+            495,
+            493
+          ],
+          "weights": [
+            0.0,
+            1.0
+          ],
+          "price": 0.00343604883341772,
+          "residual": 0.0,
+          "attained_cost": 0.10690713367789327,
+          "feasible_gain": -1.0011522860731148e-14,
+          "fill": 3.4567131382475566e-11,
+          "full": 2720,
+          "part": 3,
+          "support_max": 493,
+          "fixed_wins": 512
+        }
+      }
+    }
+  ]
+}

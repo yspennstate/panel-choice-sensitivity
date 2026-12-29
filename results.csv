@@ -1,0 +1,5 @@
+endpoint,weights,shared_gain_nats,individual_gain_nats,mean_TV_rounded
+NCHS,Equal,0.001583,-0.001490,0.063072
+NCHS,Exam,0.001607,-0.000481,0.112103
+Status only,Equal,0.001011,-0.001197,0.045027
+Status only,Exam,0.001187,-0.000289,0.106907

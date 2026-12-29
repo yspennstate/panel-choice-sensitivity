@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How much variation in panel choice can erase a log-score gain?},pdfauthor={Yitzchak Shmalo}}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb{R}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{How much variation in panel choice\\can erase a log-score gain?}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A common change to a logit can improve every model in a family and still lose when the model weights depend on the individual. We measure how far the individual weights must move, on average, from a common distribution before the gain disappears. A supporting inequality bounds the cost for all common distributions at once. In a retrospective comparison of 512 fitted panels on 16,531 records, the smallest mean total variation was approximately 0.06307 with equal weights and 0.11210 with examination weights. We independently reconstruct two comparison thresholds, check the endpoint against five public linkage files and identify a 240-month truncation that matters for longer horizons. This is a fixed-sample sensitivity analysis.
+\end{abstract}
+
+\section{What changes when the panel depends on the person?}
+For observation $i$, let $p_{ij}\in(0,1)$ be panel $j$'s probability, $y_i$ a binary outcome, $t_i$ a fixed offset, and $w_i>0$ weights summing to one. Zero-weight rows can be removed. Choose a vector $b_i$ on the probability simplex $\Delta_m$ over the $m$ panels. First form $p_i=\sum_j b_{ij}p_{ij}$ and then add $t_i$ to its logit. Write
+\[
+ X_{ij}=1+(e^{t_i}-1)p_{ij},\qquad V_i=\max_j X_{ij},
+ \qquad B=\sum_i w_i t_i y_i .
+\]
+The binary log loss before the adjustment minus the loss after it, averaged over the sample, is
+\[
+ G(b)=B-\sum_i w_i\log(X_i b_i).
+\]
+Indeed the shifted probability is $e^{t_i}p_i/(1-p_i+e^{t_i}p_i)$ and the opposite outcome has the same denominator. We seek the least change in panel weights that permits $G(b)\leq0$. Let
+\begin{equation}\label{eq:cost}
+ C_*=\min_{a,b_i\in\Delta_m}\left\{\sum_i w_i\tv(a,b_i):
+ \sum_i w_i\log(X_i b_i)\geq B\right\},
+ \quad \tv(a,b)=\tfrac12\sum_j|a_j-b_j|.
+\end{equation}
+The center $a$ is itself optimized. Total variation here is the mass that moves between panels. It does not measure the change in a predicted risk or a fraction of clinical decisions.
+
+\section{A bound with a matching construction}
+Allowing a separate mixture in each row is related to local prediction pools~\cite{local}. Our objective measures vulnerability to adverse choices. It uses a finite transportation cost, a special setting of the duality studied in~\cite{gao}. The following argument only needs a tangent to the logarithm and a finite coupling.
+
+\begin{proposition}\label{p:dual}
+Fix any $z_i>0$ and $\lambda>0$. Define
+\[
+ h_j=\sum_i w_i\left(\max\{X_{ij}/z_i,V_i/z_i-\lambda\}-1\right).
+\]
+Every feasible solution of \eqref{eq:cost} has cost at least
+\[
+ \frac{B-\sum_i w_i\log z_i-\max_j h_j}{\lambda}.
+\]
+If every shared mixture has strictly positive gain and $B<\sum_i w_i\log V_i$, maximizing this lower bound over $z,\lambda$ gives $C_*$.
+\end{proposition}
+
+\begin{proof}
+Couple $a$ and $b_i$ by leaving $\min(a_j,b_{ij})$ in place at each $j$ and redistributing the excess to the deficits. The moved mass equals $\tv(a,b_i)$. For a unit starting at $j$, its contribution to $X_i b_i/z_i$ less $\lambda$ times the moved mass is bounded by the larger of $X_{ij}/z_i$ and $V_i/z_i-\lambda$. This upper bound is attainable by either staying or moving to a maximizing column. The inequality
+$\log x\leq\log z+x/z-1$
+now gives
+\[
+ \sum_i w_i\log(X_i b_i)-\lambda\sum_i w_i\tv(a,b_i)
+ \leq \sum_i w_i\log z_i+\sum_j a_j h_j.
+\]
+Insert feasibility and maximize the right side over $a$.
+
+For equality, suppose every shared mixture has positive gain. Taking each row at a maximum gives strict feasibility, which persists after mixing slightly with the uniform distribution. Convex duality under strict feasibility supplies a multiplier $\mu\geq0$ for $B-\sum w_i\log(X_i b_i)\leq0$. Since a zero cost is impossible, $\mu>0$. At an optimum $(a^*,b^*)$ the constraint binds and the penalized log objective above is maximal with $\lambda=1/\mu$. Set $z_i=X_i b_i^*$. Its tangent objective, including the unchanged penalty, is also maximal there. Otherwise, a segment toward a strictly better tangent solution would have positive one-sided derivative for the penalized objective, by differentiability of the log term and convexity of the cost. For each fixed $a$, the coupling construction maximizes the tangent objective row by row. Maximizing over $a$ takes the largest $h_j$. Both inequalities are thus equalities.
+\end{proof}
+
+\begin{corollary}\label{c:pure}
+For a center concentrated on $k$, let $d_i=V_i-X_{ik}$ and
+\[
+ s_i=\min\{1,\max\{0,1/\lambda-X_{ik}/d_i\}\}
+ \quad (d_i>0),\qquad s_i=0\quad(d_i=0).
+\]
+Transfer $s_i$ of the mass from $k$ to a row maximum, and put $z_i=X_{ik}+s_i d_i$.
+If $\sum_i w_i\log z_i=B$ and $h_k=\max_j h_j$, the minimum is $\sum_i w_i s_i$.
+\end{corollary}
+\begin{proof}
+The displayed transfer maximizes $\log(X_{ik}+s d_i)-\lambda s$ on $[0,1]$ by differentiation. At $z_i$ its tangent rewards staying when $s_i=0$, moving when $s_i=1$ and gives a tie at an interior choice. Thus $h_k=-\lambda\sum_i w_i s_i$. Apply Proposition~\ref{p:dual}.
+\end{proof}
+
+At the boundaries, any nonpositive gain under a common choice gives zero cost. If $B>\sum_iw_i\log V_i$, reversal is impossible. Equality forces each row onto its maximizing set $J_i$. Its cost is $1-a(J_i)$, giving $C_*=1-\max_j\sum_{i:j\in J_i} w_i$.
+
+\paragraph{Exact check.}
+Take two equal-weight rows $(2,1)$ and $(1,2)$ with first-coordinate weights $u,v$ and center $a$. Requiring $(1+u)(2-v)\geq(7/4)^2$ forces $u-v\geq1/2$ by the arithmetic--geometric mean inequality. Thus $(|u-a|+|v-a|)/2\geq1/4$. The choice $(a,u,v)=(1/2,3/4,1/4)$ attains it. Restricting the center to one column would miss this optimum. The example concerns a positive matrix, and rowwise rescaling with the corresponding adjustment to $B$ leaves the optimization unchanged.
+
+\section{Empirical check at eight years}
+We use the shift in the mortality-score study~\cite{score} with a different training and evaluation split. Biomarkers and self-reports come from the BioAge data~\cite{bio}. We fit on NHANES III and evaluate on four later cycles spanning 2003--2010. Complete records at ages 20--79 require linkage eligibility, known follow-up and a general health response $H_i$ from one through five. We use $t_i=0.10(H_i-3)$. The common predictors are age, squared distance in years from 50 and sex. We include all subsets of albumin, creatinine, glucose, log C-reactive protein, lymphocyte percentage, mean cell volume, red cell distribution width, alkaline phosphatase and white cell count. Each logistic fit uses training means and population standard deviations and adds half the squared Euclidean norm of the slopes to the total negative log likelihood. The intercept is unpenalized.
+
+The endpoint uses the 2019 NCHS public-use vital status and examination follow-up through month 96~\cite{cdc}. The derived endpoint counts either a positive status or a nonmissing leading cause in BioAge before applying the time cutoff. Within the included rows the two binary endpoints agree exactly, with 1,091 events among 13,793 training records and 1,150 among 16,531 evaluation records. Repeating all fits with NCHS outcomes reproduced both main thresholds. Using only the BioAge status flag instead loses 273 training and 348 evaluation events. We keep this separate as a sensitivity test.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Endpoint & Weights & Shared gain & Individual gain & $C_*$\\
+\midrule
+NCHS & Equal & $0.001583$ & $-0.001490$ & $0.063072$\\
+NCHS & Exam & $0.001607$ & $-0.000481$ & $0.112103$\\
+Status only & Equal & $0.001011$ & $-0.001197$ & $0.045027$\\
+Status only & Exam & $0.001187$ & $-0.000289$ & $0.106907$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Gains are the worst reductions in mean log loss, in nats. The shared column uses one arbitrary mixture for everyone and the individual column allows unrestricted separate choices. Exam weights normalize the two-year examination weights over all included evaluation records. These are descriptive averages over a complete-case sample.
+
+The first row illustrates why the choice of constraint matters. One comparison rule requires the same personal mixing fraction for everyone. Its gain is positive at 0.512877 and negative at 0.512878. A second rule allows exceptions for a limited number of people. We recover positive gain at 1,042 exceptions and negative gain at 1,043. Equation~\eqref{eq:cost} permits variable transfers. Its minimizing witness moves all mass for 1,033 records and some for 22 more. Only the last quantity in the table measures the average amount moved. The supporting column for all four rows is mask 493, with albumin as the least significant bit. The derivation of the bound does not require that this happen.
+
+\paragraph{A follow-up discrepancy.}
+In the training set, 10,309 follow-up times differ between the two sources. All are 240 months in BioAge and 241--373 months in the public linkage file. The discrepancy changes no eight-year classification. At the inclusive 240-month cutoff, using the derived death indicator with the shortened times would add 1,667 events. No such timing differences occurred in the included evaluation records. We would use the original examination times for longer horizons.
+
+\paragraph{Scope.}
+The panel choices may use the reported health rating. They test a universal improvement assertion under adverse choices. They are not a fitted policy. All model families reuse the same observations. We report neither population confidence limits nor evidence of a treatment effect. The calculations use floating-point arithmetic. The supporting inequalities are exact but computed roots are numerical. No clinical decision rule or claim of original priority follows from this analysis.
+
+\section*{Acknowledgments and funding}
+This work is part of the Math Brain research program~\cite{brain}. The program received support from the European Research Council under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25) and Axia through the BRAG Research Partnership. Google Cloud provided education credits to the program (credit 530550103). The calculations here ran locally.
+
+\paragraph{Competing interests.}
+Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there.
+
+\paragraph{AI and data availability.}
+Under the author's direction, OpenAI Codex developed the argument, wrote the code and manuscript, and checked the calculations against a second formulation. This preprint has not undergone independent human review. The \href{https://github.com/yspennstate/panel-choice-sensitivity}{accompanying repository} contains the source, aggregate results, checks and links to the public data.
+
+\begin{thebibliography}{9}
+\bibitem{local} O. Oelrich, M. Villani and S. Ankargren, Local prediction pools, \emph{Journal of Forecasting} (2024). \url{https://doi.org/10.1002/for.3030}
+\bibitem{gao} R. Gao and A. J. Kleywegt, Distributionally robust stochastic optimization with Wasserstein distance. \url{https://arxiv.org/abs/1604.02199}
+\bibitem{score} Y. Shmalo, Self-rated health added to a blood-test mortality score (2026). \url{https://github.com/yspennstate/self-rated-health-mortality-score}
+\bibitem{cdc} National Center for Health Statistics, 2019 public-use linked mortality files. \url{https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/}
+\bibitem{bio} D. Kwon and D. W. Belsky, A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. \emph{GeroScience} 43 (2021), 2795--2808. \url{https://doi.org/10.1007/s11357-021-00480-5}
+\bibitem{brain} Y. Shmalo, Math Brain, shared, auditable memory for multi-agent mathematical research (2026). \url{https://doi.org/10.5281/zenodo.24156239}
+\end{thebibliography}
+\end{document}

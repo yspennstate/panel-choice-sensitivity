@@ -1,0 +1,38 @@
+[
+  {
+    "file": "SAS_ReadInProgramAllSurveys.sas",
+    "bytes": 8749,
+    "sha256": "b17da79e184167ed72d676a7c58dfd6d7008e75202372981160d3679808db4fa",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/SAS_ReadInProgramAllSurveys.sas"
+  },
+  {
+    "file": "NHANES_III_MORT_2019_PUBLIC.dat",
+    "bytes": 1663910,
+    "sha256": "224293447dbb8ec9412acf05441ab7d271124a17419dba6cf236ae36d5dd5b98",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/NHANES_III_MORT_2019_PUBLIC.dat"
+  },
+  {
+    "file": "NHANES_2003_2004_MORT_2019_PUBLIC.dat",
+    "bytes": 495722,
+    "sha256": "639f6b3292a55b112fbfc842954af3d8d32bcce287cd8ae49319e5aca1c033c0",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/NHANES_2003_2004_MORT_2019_PUBLIC.dat"
+  },
+  {
+    "file": "NHANES_2005_2006_MORT_2019_PUBLIC.dat",
+    "bytes": 506774,
+    "sha256": "69388ea13a4f395f29d9d21bc51941b9759003490d4b00f6ff12a1bc5f8dba5c",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/NHANES_2005_2006_MORT_2019_PUBLIC.dat"
+  },
+  {
+    "file": "NHANES_2007_2008_MORT_2019_PUBLIC.dat",
+    "bytes": 498376,
+    "sha256": "75f89bd545a13ba726a7eb56de4d62f6dfc8f0f76d505dc18ced9752d5e2c77d",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/NHANES_2007_2008_MORT_2019_PUBLIC.dat"
+  },
+  {
+    "file": "NHANES_2009_2010_MORT_2019_PUBLIC.dat",
+    "bytes": 517751,
+    "sha256": "eabf074331e20d3f3cbb8ddf21e3a43e517f5694187c12b755741f4472894786",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/NCHS/datalinkage/linked_mortality/NHANES_2009_2010_MORT_2019_PUBLIC.dat"
+  }
+]

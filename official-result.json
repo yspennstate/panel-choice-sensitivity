@@ -1,0 +1,73 @@
+{
+  "numpy": "2.3.5",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "runs": [
+    {
+      "training": "official",
+      "n_train": 13793,
+      "n_test": 16531,
+      "train_events": 1091,
+      "test_events": 1150,
+      "max_score_residual": 5.966893645847904e-13,
+      "by_weight": {
+        "equal": {
+          "shared_gain": 0.0015828398743331857,
+          "shared_lower": 0.0015828398743331857,
+          "personal_gain": -0.0014904577480776065,
+          "common": [
+            511
+          ],
+          "kind": "bounded",
+          "lower": 0.06307223333291831,
+          "upper": 0.06307223333920835,
+          "anchor": [
+            511,
+            493
+          ],
+          "weights": [
+            0.0,
+            1.0
+          ],
+          "price": 0.015083774060225529,
+          "residual": 7.37257477290143e-18,
+          "attained_cost": 0.06307223333291753,
+          "feasible_gain": -1.0036676351132812e-14,
+          "fill": 6.714294710923787e-12,
+          "full": 1033,
+          "part": 22,
+          "support_max": 493,
+          "fixed_wins": 512
+        },
+        "exam": {
+          "shared_gain": 0.0016067066449471639,
+          "shared_lower": 0.0016067066449471639,
+          "personal_gain": -0.0004808416163981238,
+          "common": [
+            495
+          ],
+          "kind": "bounded",
+          "lower": 0.11210309391882617,
+          "upper": 0.11210309393729254,
+          "anchor": [
+            495,
+            493
+          ],
+          "weights": [
+            2.7755575615628914e-17,
+            1.0
+          ],
+          "price": 0.0049725175725905705,
+          "residual": 0.0,
+          "attained_cost": 0.11210309391882706,
+          "feasible_gain": -9.980080997729068e-15,
+          "fill": 2.0796868779594715e-11,
+          "full": 2823,
+          "part": 9,
+          "support_max": 493,
+          "fixed_wins": 512
+        }
+      }
+    }
+  ]
+}
